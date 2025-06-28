@@ -1,0 +1,106 @@
+.session-event-container {
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  
+  .session-event-table {
+    margin-top: 16px;
+  }
+  
+  .description-cell {
+    color: #666;
+  }
+  
+  .date-range {
+    white-space: nowrap;
+  }
+  
+  .formateurs-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  
+  .formateur-tag {
+    margin-bottom: 4px;
+  }
+  
+  .add-formateur-btn {
+    color: #1890ff;
+  }
+  
+  .edit-btn {
+    color: #1890ff;
+  }
+  
+  .delete-btn {
+    color: #ff4d4f;
+  }
+  
+  .ant-modal-body {
+    padding-bottom: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .header-section {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .action-buttons {
+      width: 100%;
+      justify-content: space-between;
+    }
+  
+    .action-buttons > * {
+      flex: 1;
+      min-width: 100%;
+    }
+  
+    .action-buttons > .ant-input {
+      margin-top: 8px;
+    }
+  }
+
+  .count-tag {
+    cursor: pointer;
+    margin-right: 8px;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.count-tag:hover {
+    background-color: #e0e0e0;
+}
+
+.formateurs-cell, 
+.participants-cell, 
+.formations-cell {
+    display: flex;
+    align-items: center;
+}
+
+.add-formateur-btn,
+.add-participant-btn,
+.add-formation-btn {
+    margin-left: 8px;
+}

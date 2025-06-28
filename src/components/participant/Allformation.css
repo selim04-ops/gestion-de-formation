@@ -1,0 +1,244 @@
+/* Main Container */
+.all-formations-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Styles */
+.formations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Filter Section */
+.formations-filters {
+  margin-bottom: 24px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Grid Layout */
+.formations-grid {
+  margin-bottom: 48px;
+}
+
+/* Pagination */
+.formations-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Formation Card Styles */
+.formation-card {
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.formation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.formation-cover {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.formation-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.formation-card:hover .formation-image {
+  transform: scale(1.05);
+}
+
+.formation-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #f0f2f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+.formation-level-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.formation-content {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.formation-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.formation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.formation-meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.meta-icon {
+  margin-right: 6px;
+  color: #1890ff;
+}
+
+.formation-description {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.formation-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.view-details-btn {
+  padding: 0;
+}
+
+.formation-rating {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.formation-rating span {
+  margin-left: 4px;
+}
+
+/* Cart Styles */
+.cart-modal .ant-modal-body {
+  padding: 0;
+}
+
+.cart-items {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 0 16px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-total {
+  padding: 16px;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 40px 0;
+  color: #888;
+}
+
+.discount-badge {
+  display: inline-block;
+}
+
+/* Payment Modal Styles */
+.payment-modal .ant-modal-body {
+  padding: 24px;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.cart-animate {
+  animation: bounce 0.5s;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .formation-cover {
+    height: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .formations-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .formations-filters {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .formation-card {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 576px) {
+  .all-formations-container {
+    padding: 16px;
+  }
+
+  .formation-cover {
+    height: 160px;
+  }
+  
+  .cart-modal {
+    width: 280px !important;
+  }
+  
+  .payment-modal {
+    width: 300px !important;
+  }
+}

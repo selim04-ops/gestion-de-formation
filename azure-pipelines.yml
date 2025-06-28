@@ -1,0 +1,172 @@
+trigger:
+- master
+
+pool:
+  name: 'admin-haithem'
+
+variables:
+  sonar.projectKey: 'HaithemNASRI_FRONTEND'
+  sonar.organization: 'haithemnasri'
+  nodeVersion: '22.13.1'
+  docker.imageName: 'hnasri1921/pfe-frontend'
+  docker.imageTag: '$(Build.BuildNumber)'
+  docker.hub.serviceConnection: 'dockerhub-service-frontend'
+  aks.namespace: 'default'
+  azure.serviceConnection: 'AKS-service-connection'
+  aks.clusterName: 'k8s'
+  aks.resourceGroup: 'NasriAzure'
+
+steps:
+- checkout: self
+
+# Docker Hub login
+- task: Docker@2
+  displayName: 'Login to Docker Hub'
+  inputs:
+    command: login
+    containerRegistry: $(docker.hub.serviceConnection)
+
+# Node.js setup
+- task: NodeTool@0
+  inputs:
+    versionSpec: $(nodeVersion)
+
+- script: npm install --legacy-peer-deps
+  displayName: 'Install dependencies'
+
+- script: npm run build
+  displayName: 'Build application'
+
+# Verification step
+- script: |
+    echo "Contents of build directory:"
+    ls -R $(System.DefaultWorkingDirectory)/build
+  displayName: 'Verify build output'
+
+# SonarCloud tasks
+- task: SonarCloudPrepare@3
+  inputs:
+    SonarCloud: 'SonarCloud'
+    organization: $(sonar.organization)
+    scannerMode: 'CLI'
+    projectKey: $(sonar.projectKey)
+    projectName: 'FRONTEND'
+    extraProperties: |
+      sonar.javascript.nodeVersion=$(nodeVersion)
+      sonar.sources=src
+      sonar.exclusions=**/node_modules/**
+      sonar.tests=src
+      sonar.test.inclusions=**/*.test.js
+      sonar.javascript.lcov.reportPaths=coverage/lcov.info
+
+- task: SonarCloudAnalyze@3
+- task: SonarCloudPublish@3
+
+# Docker build and push
+- task: Docker@2
+  displayName: 'Build and Push to Docker Hub'
+  inputs:
+    command: buildAndPush
+    repository: $(docker.imageName)
+    tags: |
+      $(docker.imageTag)
+      latest
+    Dockerfile: '**/Dockerfile'
+    buildContext: .
+    containerRegistry: $(docker.hub.serviceConnection)
+    arguments: '--pull'
+
+# Configure kubectl for AKS (Student Account Version)
+- task: AzureCLI@2
+  displayName: 'Configure kubectl for AKS'
+  inputs:
+    azureSubscription: $(azure.serviceConnection)
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      # Use --admin flag to bypass RBAC
+      az aks get-credentials \
+        --resource-group $(aks.resourceGroup) \
+        --name $(aks.clusterName) \
+        --admin \
+        --overwrite-existing
+      
+      kubectl config use-context $(aks.clusterName)-admin
+      kubectl get nodes
+    failOnStandardError: false
+
+# Create Docker Hub secret using the service connection
+- task: AzureCLI@2
+  displayName: 'Create Docker Hub secret'
+  inputs:
+    azureSubscription: $(azure.serviceConnection)
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      # Get AKS credentials
+      az aks get-credentials \
+        --resource-group $(aks.resourceGroup) \
+        --name $(aks.clusterName) \
+        --admin
+      
+      # Extract Docker Hub credentials from the service connection
+      # Note: This requires the service connection to be of type 'Docker Registry'
+      DOCKER_USERNAME=$(echo "$(docker.hub.serviceConnection)" | jq -r .username)
+      DOCKER_PASSWORD=$(echo "$(docker.hub.serviceConnection)" | jq -r .password)
+      
+      # Create the secret
+      kubectl create secret docker-registry docker-hub-secret \
+        --docker-server=https://index.docker.io/v1/ \
+        --docker-username=$DOCKER_USERNAME \
+        --docker-password=$DOCKER_PASSWORD \
+        --namespace=$(aks.namespace) || echo "Secret may already exist"
+
+# Deploy to AKS using Azure CLI
+- task: AzureCLI@2
+  displayName: 'Deploy to AKS'
+  inputs:
+    azureSubscription: $(azure.serviceConnection)
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      # Get fresh credentials
+      az aks get-credentials \
+        --resource-group $(aks.resourceGroup) \
+        --name $(aks.clusterName) \
+        --admin
+      
+      # Apply manifests
+      kubectl apply -f manifests/deployment.yaml -n $(aks.namespace)
+      kubectl apply -f manifests/service.yaml -n $(aks.namespace)
+      
+      # Verify deployment
+      kubectl get pods -n $(aks.namespace)
+      kubectl get svc -n $(aks.namespace)
+
+# Install Prometheus and Grafana (Student Account Version)
+- task: AzureCLI@2
+  displayName: 'Install Monitoring'
+  inputs:
+    azureSubscription: $(azure.serviceConnection)
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      # Get fresh credentials
+      az aks get-credentials \
+        --resource-group $(aks.resourceGroup) \
+        --name $(aks.clusterName) \
+        --admin
+      
+      helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+      helm repo update
+      kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+      
+      # Install with corrected configuration
+      helm upgrade --install prometheus prometheus-community/kube-prometheus-stack \
+        --namespace monitoring \
+        --set grafana.enabled=true \
+        --set prometheus.prometheusSpec.maximumStartupDurationSeconds=60 \
+        --set prometheus.prometheusSpec.enableAdminAPI=false
+      
+      kubectl patch svc prometheus-grafana -n monitoring -p '{"spec": {"type": "LoadBalancer"}}'
+      kubectl get svc prometheus-grafana -n monitoring -w --request-timeout=30s

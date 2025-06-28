@@ -1,0 +1,59 @@
+.compact-calendar .ant-picker-calendar-header {
+    display: none;
+  }
+  
+  .compact-calendar .ant-picker-panel {
+    border: none;
+  }
+  
+  .compact-calendar .ant-picker-date-panel {
+    width: 100%;
+  }
+
+  /* Add these styles to prevent layout shifts */
+.ant-modal-body {
+  overflow: hidden !important;
+}
+.ant-modal, .ant-drawer {
+  transition: none !important;
+}
+
+.ant-tabs-content {
+  min-height: 150px;
+  overflow: hidden;
+}
+
+/* Fix for DatePicker calendar */
+.ant-picker-panel-container {
+  z-index: 1060; /* Make sure it appears above modals */
+}
+
+.ant-picker-cell-inner {
+  font-size: 12px;
+  padding: 4px;
+}
+
+.ant-picker-date-panel {
+  width: 280px;
+}
+
+/* Fix for action buttons */
+.ant-table-cell .ant-btn-text {
+  padding: 4px 8px;
+}
+
+/* Hover effect for action buttons */
+.ant-table-cell .ant-btn-text:not([disabled]):hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+/* Fix for icon alignment */
+.ant-table-cell .anticon {
+  vertical-align: middle;
+}
+
+/* Tooltip styles */
+.ant-tooltip-inner {
+  font-size: 12px;
+  padding: 4px 8px;
+}

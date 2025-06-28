@@ -1,0 +1,179 @@
+{
+  "Header": {
+    "title": "",
+    "paragraph": "",
+    "videoUrl": "https://www.youtube.com/embed/EVQS0RQqT1I?autoplay=1&controls=1&loop=0&mute=1&playlist=EVQS0RQqT1I"
+  },
+  "About": {
+    "img": "img/about.jpg",
+    "paragraph": "Selon la demande, ESPRIT ENTREPRISE est en mesure d'élaborer et de réaliser des formations sur mesure, adaptées aux besoins de l’entreprise et en étroite collaboration avec ses représentants, dans les domaines des TIC, du Génie Civil, de l’Electromécanique, de GRH et des langues (Français, Anglais, Allemand, Italien…).",
+    "Why": [
+      "Formations qualifiantes",
+      "Formations promotionnelles",
+      "Formations Certifiantes"
+    ],
+    "Why2": [
+      "Un accompagnement sur mesure",
+      "Valorisez vos compétences",
+      "Un catalogue riche en formations"
+    ]
+  },
+  "Gallery": [
+    {
+      "title": "atelier avec certification 'Applications de l'IA pour la détection d'anomalies",
+      "largeImage": "img/portfolio/01-large.jpg",
+      "smallImage": "img/portfolio/01-small.jpg"
+    },
+    {
+      "title": "Forum Esrpti Entreprise",
+      "largeImage": "img/portfolio/02-large.jpg",
+      "smallImage": "img/portfolio/02-large.jpg"
+    },
+    {
+      "title": "Fromation dédiée aux cadres entreprise",
+      "largeImage": "img/portfolio/03-large.jpg",
+      "smallImage": "img/portfolio/03-small.jpg"
+    },
+    {
+      "title": "Winter Workshops",
+      "largeImage": "img/portfolio/04-large.jpg",
+      "smallImage": "img/portfolio/04-small.jpg"
+    },
+    {
+      "title": "Atelier de conseil et de communication",
+      "largeImage": "img/portfolio/05-large.jpg",
+      "smallImage": "img/portfolio/05-small.jpg"
+    },
+    {
+      "title": "",
+      "largeImage": "img/portfolio/06-large.jpg",
+      "smallImage": "img/portfolio/06-small.jpg"
+    },
+    {
+      "title": "Conférence et Formation 'Évolution de la Data Science en Tunisie",
+      "largeImage": "img/portfolio/07-large.jpg",
+      "smallImage": "img/portfolio/07-small.jpg"
+    },
+    {
+      "title": "'StartUp your Business",
+      "largeImage": "img/portfolio/08-large.jpg",
+      "smallImage": "img/portfolio/08-small.jpg"
+    }
+  ],
+  "Services": [
+    {
+      "icon": "fa fa-graduation-cap",
+      "name": "Formations Diplômantes",
+      "text": "ESPRIT ENTREPRISE propose des programmes certifiants en management, digital et leadership pour booster votre carrière."
+    },
+    {
+      "icon": "fa fa-briefcase",
+      "name": "Accompagnement Entreprise",
+      "text": "Solutions sur mesure pour les professionnels : audit, conseil stratégique et formations adaptées à vos besoins métiers."
+    },
+    {
+      "icon": "fa fa-laptop",
+      "name": "Digital Learning",
+      "text": "Plateforme e-learning ESPRIT ENTREPRISE avec modules interactifs, classes virtuelles et suivi personnalisé."
+    },
+    {
+      "icon": "fa fa-user",
+      "name": "Soft Skills",
+      "text": "Développez vos compétences comportementales avec nos coachings en communication, gestion du stress et intelligence émotionnelle."
+    },
+    {
+      "icon": "fa fa-users",
+      "name": "Team Building",
+      "text": "ESPRIT ENTREPRISE organise des séminaires innovants pour renforcer la cohésion d'équipe et la performance collective."
+    },
+    {
+      "icon": "fa fa-microphone",
+      "name": "Conférences Experts",
+      "text": "Événements annuels avec des intervenants de haut niveau sur les tendances du marché et innovations sectorielles."
+    }
+  ],
+  "Testimonials": [
+    {
+      "img": "img/testimonials/01.jpg",
+      "text": "\"La formation Java était exceptionnelle ! Les explications claires a rendu les concepts complexes accessibles\"",
+      "name": "Oussema Aloui"
+    },
+    {
+      "img": "img/testimonials/02.jpg",
+      "text": "\"La formation DevOps a révolutionné ma façon de travailler.\"",
+      "name": "Ahmed Ferchichi"
+    },
+    {
+      "img": "img/testimonials/03.jpg",
+      "text": "\"La formation Python était très interactive. Les exemples concrets m'ont permis de progresser rapidement. Parfait pour débutants et confirmés !\"",
+      "name": "Amin Hammi"
+    },
+    {
+      "img": "img/testimonials/04.jpg",
+      "text": "\"La formation C++ était complète et bien structurée. Les exercices m'ont aidé à maîtriser la POO et la gestion mémoire. Très utile !\"",
+      "name": "Anwar Ghorbel"
+    },
+    {
+      "img": "img/testimonials/05.jpg",
+      "text": "\"La formation React était excellente ! Créer des interfaces dynamiques est devenu intuitif grâce aux projets pratiques. Idéal pour le frontend !\"",
+      "name": "Anas Makhloufi"
+    },
+    {
+      "img": "img/testimonials/06.jpg",
+      "text": "\"La formation Node.js était enrichissante. De la base du backend aux API REST, tout était bien expliqué. Parfait pour le développement full-stack !\"",
+      "name": "Amal Gharbi"
+    }
+  ],
+  "Team": [
+    {
+      "img": "img/team/01.jpg",
+      "name": "Kadhem Hafssi",
+      "job": "Manager"
+    },
+    {
+      "img": "img/team/02.jpg",
+      "name": "Louay Gtari",
+      "job": "Senior Designer"
+    },
+    {
+      "img": "img/team/03.jpg",
+      "name": "Salma Bousnina",
+      "job": "Senior Designer"
+    },
+    {
+      "img": "img/team/04.jpg",
+      "name": "Amal Ferchichi",
+      "job": "Project Manager"
+    }
+  ],
+  "Contact": {
+    "address": "Zone Industrielle Chotrana II, B.P. 160 Pôle Technologique El Ghazela 2083 Ariana Tunis، 2083",
+    "phone": " 70 250 041 - 70 250 000",
+    "email": "esprit-entreprises@esprit.tn contact@esprit.tn",
+    "facebook": "fb.com",
+    "twitter": "twitter.com",
+    "youtube": "youtube.com"
+  },
+  "Features": [
+    {
+      "icon": "fa fa-calendar",
+      "title": "Événements en Direct",
+      "text": "Participez à des événements en direct avec des experts pour approfondir vos connaissances et interagir en temps réel."
+    },
+    {
+      "icon": "fa fa-cart-arrow-down",
+      "title": "Paiement Sécurisé",
+      "text": "Bénéficiez d'un système de paiement 100% sécurisé pour accéder à nos formations en toute confiance."
+    },
+    {
+      "icon": "fa fa-language",
+      "title": "Formateurs Qualifiés",
+      "text": "Apprenez auprès de formateurs certifiés et expérimentés pour une qualité d'enseignement optimale."
+    },
+    {
+      "icon": "fa fa-graduation-cap",
+      "title": "Certifications Reconnues",
+      "text": "Obtenez des certifications reconnues pour valoriser vos compétences et booster votre carrière."
+    }
+  ]
+}
